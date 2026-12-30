@@ -1,0 +1,57 @@
+/* Adaptive layout. Loaded after styles.css.
+   Everything on the page is sized from --u, one "design pixel" (the design canvas is 1080x600).
+   Each tier below changes --u and a few positions; nothing else needs to know the screen size. */
+
+:root{
+  /* side gap that also clears a phone notch in landscape */
+  --pad:max(6.5%, calc(env(safe-area-inset-left, 0px) + 16px));
+  /* laptops, desktops, landscape tablets and ultrawide: fit the canvas, but never blow it up past 1.6px per unit */
+  --u:min(calc(100vw / 1080), calc(100svh / 600), 1.6px);
+}
+h1,.cue,.p-copy,.end-foot{left:var(--pad)}
+h1{right:var(--pad)}
+.end{padding-left:var(--pad);padding-right:var(--pad)}
+/* readable floors for small screens */
+.dot{font-size:max(11px,calc(var(--u) * 32))}
+.label{font-size:max(15px,calc(var(--u) * 44))}
+
+/* portrait tablets: size by width, so the layout matches the phone proportions */
+@media (orientation:portrait) and (min-width:641px){
+  :root{--u:calc(100vw / 1000)}
+}
+
+/* phones in portrait */
+@media (max-width:640px){
+  :root{--u:calc(100vw / 1000)}
+  h1{font-size:max(28px,calc(var(--u) * 92));top:30%}
+  .cue{font-size:max(13px,calc(var(--u) * 34))}
+  .p-title{font-size:calc(var(--u) * 100)}
+  .p-copy{top:44%;right:var(--pad)}
+  .p-sub{max-width:min(calc(var(--u) * 700),100%)}
+  /* welcome panel: copy takes the full width, so the shapes move above and below it */
+  .panel .item.dot:not(.p-ring){--x:82%!important;--y:13%!important}
+  .panel .p-shape{--x:78%!important;--y:84%!important}
+  .panel .p-ring{--x:28%!important;--y:86%!important}
+}
+
+/* phones and small tablets turned sideways: the screen is short, so drop the minimum panel height */
+@media (orientation:landscape) and (max-height:520px){
+  .screen{min-height:0}
+  .p-copy{gap:calc(var(--u) * 16)}
+}
+
+/* mouse only */
+@media (hover:hover){
+  .p-btn:hover{gap:calc(var(--u) * 28)}
+}
+/* touch only: larger tap targets */
+@media (pointer:coarse){
+  .i-skip{padding:14px 12px}
+  .p-btn{min-height:48px}
+}
+.dot{
+  border-radius:20%;   /* 50% = circle, 20% = rounded, 0 = square */
+  aspect-ratio:1;      /* 1 = equal sides, 4/3 = wide, 3/4 = tall */
+  padding:0;           /* removes the thin grey rim */
+}
+.dot img{border-radius:inherit}  /* picture follows the holder's shape */

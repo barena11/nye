@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversible Cards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<div class="intro" id="intro" role="status" aria-label="Intro">
+  <div class="i-stage" aria-hidden="true">
+    <div class="i-card" style="--dd:0s;--fd:1.1s;--oy:calc(var(--iu) * -.14)"><div class="i-flip"><div class="i-face i-front"></div><div class="i-face i-back"></div></div></div>
+    <div class="i-dot" style="--dd:.5s"></div>
+    <div class="i-card" style="--dd:.15s;--fd:1.25s;--oy:calc(var(--iu) * .14)"><div class="i-flip"><div class="i-face i-front"></div><div class="i-face i-back"></div></div></div>
+    <div class="i-dot" style="--dd:.65s"></div>
+    <div class="i-card" style="--dd:.3s;--fd:1.4s;--oy:calc(var(--iu) * -.14)"><div class="i-flip"><div class="i-face i-front"></div><div class="i-face i-back"></div></div></div>
+  </div>
+  <div class="i-text">
+    <h2 class="i-title">Happy New Year!</h2>
+  </div>
+  <div class="i-bar" aria-hidden="true"></div>
+  <button class="i-skip" id="introSkip" type="button">Skip intro</button>
+</div>
+
+<!-- DEV NOTE: content is edited in this file only. To use a photo, put <img src="..." alt="..."> inside a .face (front or back) or a .dot.
+     The placeholder text hides automatically. Each item is placed by --x / --y (centre, % of its section) and --w (width in design px on a 1080x600 canvas).
+     Depth is data-speed: positive drifts slower than the page (far), negative faster (near). -->
+
+<main>
+  <section class="screen panel" id="welcome">
+    <div class="p-copy" data-speed="0.12">
+      <p class="p-eyebrow">Hello!!</p>
+      <h2 class="p-title">Scroll Down</h2>
+    </div>
+  </section>
+
+  <section class="screen" id="site">
+    <h1 data-speed="0.15">Idk what to give you, you get what you want eh</h1>
+    <p class="cue">ito muna.</p>
+  </section>
+
+  <section class="screen">
+    <div class="item" style="--x:22.7%;--y:52%;--w:370">
+      <div class="tilt">
+        <button class="flip" type="button" aria-pressed="false" aria-label="Card 1, flip" style="--ar:370/475">
+          <span class="face front"><img src = "assets/kmp.png"></span>
+          <span class="face back"><img src = "assets/kmps.png"></span>
+        </button>
+      </div>
+    </div>
+    <div class="item dot" style="--x:60.5%;--y:24%;--w:350" data-speed="-0.18"><img src="assets/saynH.png" alt="Graphic placeholder"></div>
+    <div class="item dot" style="--x:83.9%;--y:66%;--w:430" data-speed="0.18"><img src="assets/trn.png" alt="Graphic placeholder"></div>
+  </section>
+
+  <section class="screen">
+    <div class="item dot" style="--x:17%;--y:58%;--w:330" data-speed="-0.18"><img src="assets/saynW.png" alt="Graphic placeholder"></div>
+    <div class="item" style="--x:76.5%;--y:50%;--w:370">
+      <div class="tilt">
+        <button class="flip" type="button" aria-pressed="false" aria-label="Card 2, flip" style="--ar:370/474">
+          <span class="face front"><img src = "assets/mrrr.png"></span>
+          <span class="face back"><img src = "assets/mrrrs.png"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="item" style="--x:22.7%;--y:50%;--w:330">
+      <div class="tilt">
+        <button class="flip" type="button" aria-pressed="false" aria-label="Card 3, flip" style="--ar:330/510">
+          <span class="face front"><img src = "assets/chkn.png"></span>
+          <span class="face back"><img src = "assets/chkns.png"></span>
+        </button>
+      </div>
+    </div>
+    <div class="item dot" style="--x:56%;--y:66%;--w:330" data-speed="0.18"><img src="assets/wale.png" alt="Graphic placeholder"></div>
+    <div class="item dot" style="--x:82.9%;--y:34%;--w:330" data-speed="-0.18"><img src="assets/wmbt.png" alt="Graphic placeholder"></div>
+  </section>
+
+  <section class="screen end" id="about">
+    <div class="end-copy">
+      <h2 class="end-title">Happy New Year!!</h2>
+      <p class="end-text">
+      Unang una sa lahat ay Salamat, for looking after me, for all the gifts, the
+time, letters, thinking. Salamat dahil nabuhay ka sa mundong ito. I Enjoyed all the walks and the Talks. kahit na san tayo napadpad, Kahit
+Anong oras tayo nakakauwi, kahit inaantok, kahit masakit ang tagiliran, palompalo
+ka pa ren. I appreciate na pinakikinggan mo mga sinasabe ko even though nonsense na yung iba. I Appreciate na mayroon kang paki para sa iba, lalong
+lalo na para sa sarili mo. Sana'y patuloy mong makita ang mundo
+bilang makulay, sana'y gawin mo ang lahat ng nais mo na may sobra sobrang sigasig at Galak.
+Nawa'y lalo mo pang lupitan, galingan, at gandahan.
+Lalo mong siglaan, pag isipan, at bigyan ng pansin ang sariling kagustuhan mo.
+Mag tubig, mag kitkat, manood, mag basa, mag drowing, mag paint, maga walkings, maga thinking.
+Wag pahanginan ang likod, Sundin palagi ang kagustuhan. and I guess imma be curious about you for a while pa...
+Palagi kitang titignan parang alingatong!<br><br>
+I wish you whale always Erika Abigail Cuarteron De Castro<br>
+Thank you Very very much Ganda!</p>
+    </div>
+    <p class="end-foot">with you always, Renan Clint Sison Edis</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
