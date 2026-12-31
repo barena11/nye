@@ -67,6 +67,10 @@
   });
 })();
 
+var isLandscapePhone = window.innerHeight <= 520 && window.innerWidth > window.innerHeight;
+var drift = isLandscapePhone ? 0.3 : (window.innerWidth <= 640 ? 0.45 : 1);
+var k = parseFloat(el.getAttribute("data-speed")) * drift;
+
 // welcome panel button scrolls to the first site panel
 (function(){
   var btn = document.getElementById("enter");
