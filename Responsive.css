@@ -20,45 +20,43 @@ h1{right:var(--pad)}
   :root{--u:calc(100vw / 1000)}
 }
 
-/* phones in portrait: larger pieces, stacked in a zigzag so nothing overlaps.
-   --u is one design pixel; the phone canvas is 640 units wide (it was 1000, so everything is about 1.6x bigger). */
+/* phones in portrait: big, poster-style panels.
+   --u is one design pixel. The phone canvas is 480 units wide, so a 400-unit card fills 83% of the screen. */
 @media (max-width:640px){
-  :root{--u:calc(100vw / 640)}
-  h1{font-size:max(28px,calc(var(--u) * 66));top:30%}
-  .cue{font-size:max(14px,calc(var(--u) * 30))}
-  .p-title{font-size:calc(var(--u) * 80)}
+  :root{--u:calc(100vw / 480)}
+  h1{font-size:max(30px,calc(var(--u) * 50));top:32%}
+  .cue{font-size:max(16px,calc(var(--u) * 26));top:58%;bottom:auto}
+  .p-title{font-size:calc(var(--u) * 62)}
   .p-copy{top:44%;right:var(--pad)}
   .p-sub{max-width:min(calc(var(--u) * 700),100%)}
-  .end .end-text{font-size:17px}
-  .end .end-title{font-size:34px}
+  .end .end-text{font-size:18px}
+  .end .end-title{font-size:36px}
 
-  /* headline panel: shorter, with the headline and its note sitting together */
+  /* headline panel: shorter, with the headline and its note together */
   .screen:nth-of-type(2){height:78svh;min-height:0}
-  h1{top:36%}
-  .cue{top:50%;bottom:auto}
 
-  /* the three card panels are laid out on a 640-unit-wide canvas and never shorter than the screen.
-     Each has one big tilted card, a small graphic that sits against its edge like a sticker, and one large graphic. */
-  .screen:nth-of-type(3){height:max(100svh,calc(var(--u) * 1130))}
-  .screen:nth-of-type(4){height:max(100svh,calc(var(--u) * 1000))}
-  .screen:nth-of-type(5){height:max(100svh,calc(var(--u) * 1130))}
+  /* card panels: one big tilted card, a small graphic against its corner like a sticker, one large graphic.
+     Heights are in design units and never shorter than the screen. */
+  .screen:nth-of-type(3){height:max(100svh,calc(var(--u) * 1180))}
+  .screen:nth-of-type(4){height:max(100svh,calc(var(--u) * 920))}
+  .screen:nth-of-type(5){height:max(100svh,calc(var(--u) * 1260))}
 
-  /* panel 1: card left, small graphic top right, large graphic bottom */
-  .screen:nth-of-type(3) > .item:nth-child(1){--w:420!important;--x:38%!important;--y:31.9%!important}
+  /* panel 1: card, sticker on its top-right corner, train below */
+  .screen:nth-of-type(3) > .item:nth-child(1){--w:400!important;--x:43%!important;--y:37%!important}
   .screen:nth-of-type(3) > .item:nth-child(1) .tilt{--r:-2.5deg}
-  .screen:nth-of-type(3) > .item:nth-child(2){--w:250!important;--x:80%!important;--y:13.3%!important}
-  .screen:nth-of-type(3) > .item:nth-child(3){--w:380!important;--x:62%!important;--y:76.1%!important}
+  .screen:nth-of-type(3) > .item:nth-child(2){--w:190!important;--x:80%!important;--y:11%!important}
+  .screen:nth-of-type(3) > .item:nth-child(3){--w:380!important;--x:52%!important;--y:78.8%!important}
 
-  /* panel 2: card right, graphic bottom left */
-  .screen:nth-of-type(4) > .item:nth-child(1){--w:280!important;--x:27%!important;--y:71.5%!important}
-  .screen:nth-of-type(4) > .item:nth-child(2){--w:400!important;--x:62%!important;--y:33%!important}
+  /* panel 2: card on the right, sticker on its bottom-left corner */
+  .screen:nth-of-type(4) > .item:nth-child(2){--w:400!important;--x:55%!important;--y:36.5%!important}
   .screen:nth-of-type(4) > .item:nth-child(2) .tilt{--r:3deg}
+  .screen:nth-of-type(4) > .item:nth-child(1){--w:260!important;--x:28%!important;--y:71.7%!important}
 
-  /* panel 3: card left, small graphic against its right edge, large graphic bottom */
-  .screen:nth-of-type(5) > .item:nth-child(1){--w:400!important;--x:36%!important;--y:33.5%!important}
+  /* panel 3: card, wolf against its bottom-right corner, whale below */
+  .screen:nth-of-type(5) > .item:nth-child(1){--w:400!important;--x:43%!important;--y:29.3%!important}
   .screen:nth-of-type(5) > .item:nth-child(1) .tilt{--r:-2deg}
-  .screen:nth-of-type(5) > .item:nth-child(3){--w:220!important;--x:79.5%!important;--y:56.6%!important}
-  .screen:nth-of-type(5) > .item:nth-child(2){--w:340!important;--x:40%!important;--y:82.3%!important}
+  .screen:nth-of-type(5) > .item:nth-child(3){--w:200!important;--x:78%!important;--y:58.7%!important}
+  .screen:nth-of-type(5) > .item:nth-child(2){--w:320!important;--x:36%!important;--y:81.7%!important}
 }
 
 /* phones and small tablets turned sideways: the screen is short, so drop the minimum panel height */
