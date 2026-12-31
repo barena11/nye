@@ -20,18 +20,34 @@ h1{right:var(--pad)}
   :root{--u:calc(100vw / 1000)}
 }
 
-/* phones in portrait */
+/* phones in portrait: larger pieces, stacked in a zigzag so nothing overlaps.
+   --u is one design pixel; the phone canvas is 640 units wide (it was 1000, so everything is about 1.6x bigger). */
 @media (max-width:640px){
-  :root{--u:calc(100vw / 1000)}
-  h1{font-size:max(28px,calc(var(--u) * 92));top:30%}
-  .cue{font-size:max(13px,calc(var(--u) * 34))}
-  .p-title{font-size:calc(var(--u) * 100)}
+  :root{--u:calc(100vw / 640)}
+  h1{font-size:max(28px,calc(var(--u) * 66));top:30%}
+  .cue{font-size:max(14px,calc(var(--u) * 30))}
+  .p-title{font-size:calc(var(--u) * 80)}
   .p-copy{top:44%;right:var(--pad)}
   .p-sub{max-width:min(calc(var(--u) * 700),100%)}
-  /* welcome panel: copy takes the full width, so the shapes move above and below it */
-  .panel .item.dot:not(.p-ring){--x:82%!important;--y:13%!important}
-  .panel .p-shape{--x:78%!important;--y:84%!important}
-  .panel .p-ring{--x:28%!important;--y:86%!important}
+  .end .end-text{font-size:17px}
+  .end .end-title{font-size:34px}
+
+  /* the three card panels grow taller than the screen so the bigger pieces have room */
+  .screen:nth-of-type(3){height:max(100svh,calc(var(--u) * 1500))}
+  .screen:nth-of-type(4){height:max(100svh,calc(var(--u) * 1050))}
+  .screen:nth-of-type(5){height:max(100svh,calc(var(--u) * 1450))}
+
+  /* panel 1: card on the left, then a graphic right, then a graphic left */
+  .screen:nth-of-type(3) > .item:nth-child(1){--x:36%!important;--y:19.8%!important}
+  .screen:nth-of-type(3) > .item:nth-child(2){--x:68%!important;--y:51.3%!important}
+  .screen:nth-of-type(3) > .item:nth-child(3){--x:38%!important;--y:81.3%!important}
+  /* panel 2: graphic on the left, card on the right */
+  .screen:nth-of-type(4) > .item:nth-child(1){--x:34%!important;--y:21.4%!important}
+  .screen:nth-of-type(4) > .item:nth-child(2){--x:66%!important;--y:65.4%!important}
+  /* panel 3: card on the left, graphic right, graphic left */
+  .screen:nth-of-type(5) > .item:nth-child(1){--x:34%!important;--y:21.7%!important}
+  .screen:nth-of-type(5) > .item:nth-child(3){--x:66%!important;--y:54.8%!important}
+  .screen:nth-of-type(5) > .item:nth-child(2){--x:34%!important;--y:81.7%!important}
 }
 
 /* phones and small tablets turned sideways: the screen is short, so drop the minimum panel height */

@@ -48,7 +48,7 @@
       if(r.bottom < -vh * .6 || r.top > vh * 1.6) return;
       var offset = (r.top + r.height / 2) - vh / 2;
       s.items.forEach(function(el){
-        var k = parseFloat(el.getAttribute("data-speed"));
+        var k = parseFloat(el.getAttribute("data-speed")) * (window.innerWidth <= 640 ? 0.45 : 1); // gentler drift on phones
         el.style.transform = k ? "translate3d(0," + (-offset * k).toFixed(1) + "px,0)" : "";
       });
     });
