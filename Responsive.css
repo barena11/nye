@@ -4,15 +4,16 @@
 
 :root{
   /* side gap that also clears a phone notch in landscape */
-  --pad-l:max(6.5%, calc(env(safe-area-inset-left, 0px) + 16px));
-  --pad-r:max(6.5%, calc(env(safe-area-inset-right, 0px) + 16px));
-  --pad:max(var(--pad-l), var(--pad-r));
+  --pad:max(6.5%, calc(env(safe-area-inset-left, 0px) + 16px));
   /* laptops, desktops, landscape tablets and ultrawide: fit the canvas, but never blow it up past 1.6px per unit */
   --u:min(calc(100vw / 1080), calc(100svh / 600), 1.6px);
 }
-h1,.cue,.p-copy,.end-foot{left:var(--pad-l)}
-h1{right:var(--pad-r)}
-.end{padding-left:var(--pad-l);padding-right:var(--pad-r)}
+h1,.cue,.p-copy,.end-foot{left:var(--pad)}
+h1{right:var(--pad)}
+.end{padding-left:var(--pad);padding-right:var(--pad)}
+/* headline panel on every screen: headline and its note stacked together, centred in the panel */
+.screen:nth-of-type(2){display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u) * 14);padding-inline:var(--pad)}
+.screen:nth-of-type(2) h1,.screen:nth-of-type(2) .cue{position:static;translate:none;top:auto;bottom:auto;left:auto;right:auto}
 /* readable floors for small screens */
 .dot{font-size:max(11px,calc(var(--u) * 32))}
 .label{font-size:max(15px,calc(var(--u) * 44))}
@@ -23,13 +24,13 @@ h1{right:var(--pad-r)}
 }
 
 /* phones in portrait: big, poster-style panels.
-   Restricted to portrait so narrow phones turned sideways use the landscape tier below. */
-@media (orientation:portrait) and (max-width:640px){
+   --u is one design pixel. The phone canvas is 480 units wide, so a 400-unit card fills 83% of the screen. */
+@media (max-width:640px){
   :root{--u:calc(100vw / 480)}
-  h1{font-size:max(30px,calc(var(--u) * 50));top:32%}
-  .cue{font-size:max(16px,calc(var(--u) * 26));top:58%;bottom:auto}
+  h1{font-size:max(30px,calc(var(--u) * 50))}
+  .cue{font-size:max(16px,calc(var(--u) * 26))}
   .p-title{font-size:calc(var(--u) * 62)}
-  .p-copy{top:44%;right:var(--pad-r)}
+  .p-copy{top:44%;right:var(--pad)}
   .p-sub{max-width:min(calc(var(--u) * 700),100%)}
   .end .end-text{font-size:18px}
   .end .end-title{font-size:36px}
@@ -37,7 +38,8 @@ h1{right:var(--pad-r)}
   /* headline panel: shorter, with the headline and its note together */
   .screen:nth-of-type(2){height:78svh;min-height:0}
 
-  /* card panels: one big tilted card, a small graphic against its corner like a sticker, one large graphic. */
+  /* card panels: one big tilted card, a small graphic against its corner like a sticker, one large graphic.
+     Heights are in design units and never shorter than the screen. */
   .screen:nth-of-type(3){height:max(100svh,calc(var(--u) * 1180))}
   .screen:nth-of-type(4){height:max(100svh,calc(var(--u) * 920))}
   .screen:nth-of-type(5){height:max(100svh,calc(var(--u) * 1260))}
@@ -60,47 +62,10 @@ h1{right:var(--pad-r)}
   .screen:nth-of-type(5) > .item:nth-child(2){--w:320!important;--x:36%!important;--y:81.7%!important}
 }
 
-/* phones and small tablets turned sideways: tighter 960x540 design canvas for bigger, balanced spreads */
+/* phones and small tablets turned sideways: the screen is short, so drop the minimum panel height */
 @media (orientation:landscape) and (max-height:520px){
-  :root{
-    --pad-l:max(5.5%, calc(env(safe-area-inset-left, 0px) + 16px));
-    --pad-r:max(5.5%, calc(env(safe-area-inset-right, 0px) + 16px));
-    --u:min(calc(100vw / 960), calc(100svh / 540));
-  }
   .screen{min-height:0}
-  .item.dot{pointer-events:none}
-
-  /* welcome + intro headline: larger type, tighter vertical pairing */
-  .p-copy{top:50%;left:var(--pad-l);right:var(--pad-r);gap:calc(var(--u) * 18)}
-  .p-eyebrow{font-size:max(13px,calc(var(--u) * 24))}
-  .p-title{font-size:clamp(38px,calc(var(--u) * 84),64px)}
-
-  h1{left:var(--pad-l);right:var(--pad-r);top:38%;max-width:19ch;font-size:clamp(26px,calc(var(--u) * 44),38px);line-height:1.15}
-  .cue{left:var(--pad-l);right:var(--pad-r);top:66%;bottom:auto;font-size:clamp(16px,calc(var(--u) * 28),22px)}
-
-  /* panel 1: full-height tilted card left, sign top-center-right, train lower-right (no top/bottom clip) */
-  .screen:nth-of-type(3) > .item:nth-child(1){--w:365!important;--x:27%!important;--y:50%!important}
-  .screen:nth-of-type(3) > .item:nth-child(1) .tilt{--r:-2.5deg}
-  .screen:nth-of-type(3) > .item:nth-child(2){--w:225!important;--x:60%!important;--y:25%!important}
-  .screen:nth-of-type(3) > .item:nth-child(3){--w:255!important;--x:77%!important;--y:71%!important}
-
-  /* panel 2: balanced side-by-side spread */
-  .screen:nth-of-type(4) > .item:nth-child(1){--w:335!important;--x:29%!important;--y:52%!important}
-  .screen:nth-of-type(4) > .item:nth-child(2){--w:365!important;--x:70%!important;--y:50%!important}
-  .screen:nth-of-type(4) > .item:nth-child(2) .tilt{--r:2.5deg}
-
-  /* panel 3: full-height tilted card left, whale lower-center, wombat upper-right */
-  .screen:nth-of-type(5) > .item:nth-child(1){--w:300!important;--x:25%!important;--y:50%!important}
-  .screen:nth-of-type(5) > .item:nth-child(1) .tilt{--r:-2deg}
-  .screen:nth-of-type(5) > .item:nth-child(2){--w:240!important;--x:56%!important;--y:70%!important}
-  .screen:nth-of-type(5) > .item:nth-child(3){--w:235!important;--x:78%!important;--y:27%!important}
-
-  /* closing letter: use the wider line length comfortably */
-  .screen.end{padding:40px var(--pad-r) 36px var(--pad-l)}
-  .end-copy{width:min(72ch,100%);gap:18px}
-  .end .end-title{font-size:clamp(28px,calc(var(--u) * 48),40px)}
-  .end .end-text{font-size:clamp(15px,calc(var(--u) * 23),18px);line-height:1.6}
-  .end .end-foot{font-size:clamp(13px,calc(var(--u) * 20),15px);margin-top:28px}
+  .p-copy{gap:calc(var(--u) * 16)}
 }
 
 /* mouse only */

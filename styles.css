@@ -16,8 +16,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.4 var(--font)
 .screen{position:relative;height:100vh;height:100svh;min-height:380px;scroll-snap-align:start}
 .item{position:absolute;left:var(--x);top:var(--y);width:calc(var(--u) * var(--w));translate:-50% -50%;will-change:transform}
 
-h1{position:absolute;left:6.5%;top:19%;translate:0 -50%;margin:0;font:700 calc(var(--u) * 30)/1.1 var(--font);letter-spacing:-.01em;white-space:nowrap;will-change:transform}
-.cue{position:absolute;left:6.5%;bottom:7%;margin:0;color:var(--muted);font-size:calc(var(--u) * 26);line-height:1.5}
+h1{position:absolute;left:6.5%;top:13%;translate:0 -50%;margin:0;font:700 calc(var(--u) * 30)/1.1 var(--font);letter-spacing:-.01em;white-space:nowrap;will-change:transform}
+.cue{position:absolute;left:6.5%;bottom:;margin:0;color:var(--muted);font-size:calc(var(--u) * 26);line-height:1.5}
 .label{width:auto;white-space:nowrap;font:700 calc(var(--u) * 44)/1.2 var(--font)}
 
 /* circles */
